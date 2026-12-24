@@ -178,9 +178,11 @@ void GLWidget::paintGL()
     }
     if (rebuild_fractal_prg) {
         QFile file(":fractal-fs.glsl");
-        file.open(QIODevice::ReadOnly);
-        QTextStream ts(&file);
-        QString fs_src = ts.readAll();
+        QString fs_src;
+        if (file.open(QIODevice::ReadOnly)) {
+            QTextStream ts(&file);
+            fs_src = ts.readAll();
+        }
         fs_src.replace("HAVE_ARB_GPU_SHADER5", have_arb_gpu_shader5 ? "1" : "0");
         fs_src.replace("FLOAT_TYPE", QString::number(_precision_type));
         fs_src.replace("MANDELBROT_POWER", QString::number(_mandelbrot_power));
